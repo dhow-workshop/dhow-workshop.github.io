@@ -23,8 +23,23 @@
         //  Video Replace
         // -----------------------------
         $('.video-box img').click(function() {
-            var video = '<iframe allowfullscreen src="' + $(this).attr('data-video') + '"></iframe>';
-            $(this).replaceWith(video);
+            var videoUrl = $(this).attr('data-video');
+            var video;
+
+            try {
+                video = new URL(videoUrl, window.location.href);
+            } catch (error) {
+                return;
+            }
+
+            if (video.protocol !== 'https:') {
+                return;
+            }
+
+            var iframe = document.createElement('iframe');
+            iframe.allowFullscreen = true;
+            iframe.src = video.href;
+            this.replaceWith(iframe);
         });
         // -----------------------------
         //  Coupon type Active switch
